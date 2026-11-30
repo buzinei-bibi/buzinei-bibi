@@ -5,10 +5,6 @@
 𝒂𝒍𝒆́𝒎 𝒅𝒐 𝒄𝒖𝒓𝒔𝒐, 𝒇𝒂𝒄̧𝒐 𝒄𝒚𝒃𝒆𝒓𝒔𝒆𝒄𝒖𝒓𝒊𝒕𝒚, 𝒐𝒏𝒅𝒆 𝒆𝒔𝒕𝒖𝒅𝒐 𝒓𝒆𝒅𝒆𝒔 𝒆 𝒔𝒆𝒈𝒖𝒓𝒂𝒏𝒄̧𝒂, 𝒑𝒐𝒓𝒒𝒖𝒆 𝒒𝒖𝒆𝒓𝒐 𝒆𝒏𝒕𝒆𝒏𝒅𝒆𝒓 𝒏𝒂̃𝒐 𝒔𝒐́ 𝒄𝒐𝒎𝒐 𝒖𝒎 𝒔𝒊𝒔𝒕𝒆𝒎𝒂 𝒆́ 𝒄𝒐𝒏𝒔𝒕𝒓𝒖𝚤́𝒅𝒐, 𝒎𝒂𝒔 𝒕𝒂𝒎𝒃𝒆́𝒎 𝒄𝒐𝒎𝒐 𝒆𝒍𝒆 𝒆́ 𝒑𝒓𝒐𝒕𝒆𝒈𝒊𝒅𝒐.
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/buzinei-bibi/buzinei-bibi/output/contribuicoes-dark.svg" />
-    <img align="right" src="https://raw.githubusercontent.com/buzinei-bibi/buzinei-bibi/output/contribuicoes.svg" alt="cobrinha comendo minhas contribuições no github de julho em diante" />
-  </picture>
   𝒆𝒔𝒕𝒖𝒅𝒂𝒏𝒅𝒐 𝒂𝒈𝒐𝒓𝒂: 𝒑𝒉𝒑, 𝒔𝒒𝒍 𝒆 𝒄𝒚𝒃𝒆𝒓𝒔𝒆𝒄𝒖𝒓𝒊𝒕𝒚<br />
   𝒄𝒐𝒎𝒖𝒏𝒊𝒅𝒂𝒅𝒆: 𝒎𝒆𝒎𝒃𝒓𝒂 𝒅𝒂 <a href="https://heartdevs.com/">𝒉𝒆𝟒𝒓𝒕&nbsp;𝒅𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓𝒔</a><br />
   𝒑𝒐𝒓𝒕𝒇𝒐́𝒍𝒊𝒐: <a href="https://buzina.onrender.com">𝒃𝒖𝒛𝒊𝒏𝒂.𝒐𝒏𝒓𝒆𝒏𝒅𝒆𝒓.𝒄𝒐𝒎</a>
