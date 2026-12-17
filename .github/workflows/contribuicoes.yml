@@ -1,11 +1,8 @@
 name: cobrinha de julho em diante
 
+# roda só quando eu mandar (aba actions > run workflow)
 on:
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
