@@ -1,18 +1,14 @@
 """gera os cards redondos dos projetos (assets/projetos/) e das skills (assets/skills/), no tema claro e no escuro.
 
-uso: python scripts/cards.py  (precisa de: pip install fonttools brotli)
+uso: python scripts/cards.py
 """
 import base64, textwrap, urllib.request
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
 from html import escape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-FONTES = RAIZ / 'assets' / 'fonts'
-FONTE = base64.b64encode((FONTES / 'stix-two-text-bold-italic.woff2').read_bytes()).decode()
-ITALICA = TTFont(FONTES / 'stix-two-text-bold-italic.woff2')
-RETA = TTFont(FONTES / 'stix-two-text-bold.woff2')
+# letra normal: a mesma fonte do sistema que o github usa no texto
+FONTE = '-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif'
 
 PROJETOS = [
     ('taubate', 'azul', 'taubaté esportes',
@@ -43,34 +39,8 @@ CORES = {
 L, A = 420, 210
 
 
-def largura(texto, tam):
-    cmap, hmtx = ITALICA.getBestCmap(), ITALICA['hmtx']
-    return sum(hmtx[cmap.get(ord(c), '.notdef')][0] for c in texto) * tam / ITALICA['head'].unitsPerEm
-
-
-def z_reto(x, y, tam, cor):
-    """o z da itálica é enrolado (parece "ʒ"); usa o z da fonte reta, inclinado no mesmo ângulo da itálica."""
-    gs = RETA.getGlyphSet()
-    pen = SVGPathPen(gs)
-    gs['z'].draw(pen)
-    esc = tam / RETA['head'].unitsPerEm
-    avanco = RETA['hmtx']['z'][0] * esc
-    return (f'<path fill="{cor}" transform="translate({x:.2f} {y}) skewX(-12) scale({esc:.4f} {-esc:.4f})" d="{pen.getCommands()}"/>',
-            avanco)
-
-
 def texto(conteudo, x, y, tam, cor, classe):
-    """escreve o texto em pedaços, trocando cada z pelo z reto inclinado."""
-    saida = []
-    for i, pedaco in enumerate(conteudo.split('z')):
-        if i:
-            glifo, avanco = z_reto(x, y, tam, cor)
-            saida.append(glifo)
-            x += avanco
-        if pedaco:
-            saida.append(f'<text class="{classe}" x="{x:.2f}" y="{y}">{escape(pedaco)}</text>')
-            x += largura(pedaco, tam)
-    return ''.join(saida)
+    return f'<text class="{classe}" x="{x}" y="{y}">{escape(conteudo)}</text>'
 
 
 def card(titulo, desc, stack, cor, tema):
@@ -81,9 +51,8 @@ def card(titulo, desc, stack, cor, tema):
 <defs><radialGradient id="brilho" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 38) scale(260 170)">
 <stop offset="0" stop-color="{ac}" stop-opacity="{.16 if tema == "dark" else .09}"/><stop offset="1" stop-color="{ac}" stop-opacity="0"/></radialGradient></defs>
 <style>
-@font-face{{font-family:buzina;font-weight:700;font-style:italic;src:url(data:font/woff2;base64,{FONTE}) format("woff2")}}
-text{{font-family:buzina,"STIX Two Text",Georgia,serif;font-weight:700;font-style:italic;font-kerning:none}}
-.t{{font-size:21px;fill:{t["tx"]}}} .d{{font-size:14.5px;fill:{t["mu"]}}} .s{{font-size:13px;fill:{ac}}} .seta{{font-size:18px;fill:{ac}}}
+text{{font-family:{FONTE}}}
+.t{{font-size:21px;font-weight:700;fill:{t["tx"]}}} .d{{font-size:14.5px;fill:{t["mu"]}}} .s{{font-size:13px;font-weight:600;fill:{ac}}} .seta{{font-size:18px;fill:{ac}}}
 .conteudo{{opacity:0;animation:sobe .7s cubic-bezier(.2,.8,.2,1) .1s forwards}}
 .ponto{{animation:pisca 2.4s ease-in-out infinite}}
 @keyframes sobe{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
@@ -127,8 +96,7 @@ def card_skill(titulo, icones, tema):
         for i, n in enumerate(icones))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{LS}" height="{AS}" viewBox="0 0 {LS} {AS}" role="img" aria-label="{titulo}: {", ".join(icones)}">
 <style>
-@font-face{{font-family:buzina;font-weight:700;font-style:italic;src:url(data:font/woff2;base64,{FONTE}) format("woff2")}}
-text{{font-family:buzina,"STIX Two Text",Georgia,serif;font-weight:700;font-style:italic;font-size:19px;fill:{t["tx"]}}}
+text{{font-family:{FONTE};font-weight:600;font-size:18px;fill:{t["tx"]}}}
 .i{{opacity:0;transform-box:fill-box;transform-origin:center;animation:entra .5s cubic-bezier(.2,.8,.2,1.3) forwards}}
 @keyframes entra{{from{{opacity:0;transform:scale(.4)}}to{{opacity:1;transform:none}}}}
 @media (prefers-reduced-motion:reduce){{.i{{animation:none;opacity:1}}}}
@@ -165,8 +133,7 @@ def pilula(texto, marca, largura, tema):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" height="52" viewBox="0 0 {largura} 52" role="img" aria-label="{escape(texto)}">
 <defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs>
 <style>
-@font-face{{font-family:buzina;font-weight:700;font-style:italic;src:url(data:font/woff2;base64,{FONTE}) format("woff2")}}
-text{{font-family:buzina,"STIX Two Text",Georgia,serif;font-weight:700;font-style:italic;font-size:19px;fill:{t["tx"]}}}
+text{{font-family:{FONTE};font-weight:600;font-size:18px;fill:{t["tx"]}}}
 </style>
 <rect x=".5" y=".5" width="{largura - 1}" height="51" rx="26" fill="{t["bg"]}" stroke="{t["borda"]}"/>
 <circle cx="26" cy="26" r="{R}" fill="{cor}"/>
