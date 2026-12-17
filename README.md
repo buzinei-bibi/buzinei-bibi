@@ -8,23 +8,23 @@
 </p>
 
 <p>
-  🎓 <b>formação:</b> formada em redes<br />
-  💻 <b>área:</b> full-stack, do front-end ao back-end<br />
-  📚 <b>estudando agora:</b> php, sql e react<br />
-  ❤️ <b>comunidade:</b> membra da <a href="https://heartdevs.com/"><b>he4rt developers</b></a><br />
-  🌐 <b>portfólio:</b> <a href="https://buzina.onrender.com"><b>buzina.onrender.com</b></a>
+  <b>formação:</b> formada em redes<br />
+  <b>área:</b> full-stack, do front-end ao back-end<br />
+  <b>estudando agora:</b> php, sql e react<br />
+  <b>comunidade:</b> membra da <a href="https://heartdevs.com/"><b>he4rt developers</b></a><br />
+  <b>portfólio:</b> <a href="https://buzina.onrender.com"><b>buzina.onrender.com</b></a>
 </p>
 
 ---
 
-## **❤️ he4rt developers**
+## **he4rt developers**
 
 contribuo com a comunidade em iniciativas de **open source** e com **pull requests**.<br />
 considero a he4rt developers minha **terceira casa**, porque lá vai muito além de código: é sobre pessoas, colaboração, aprendizado e troca de experiências.
 
 ---
 
-## **⚡ ferramentas e tecnologias**
+## **ferramentas e tecnologias**
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills/front-end-dark.svg" /><img width="32%" src="assets/skills/front-end.svg" alt="front-end: html, css, javascript, react e tailwind" /></picture>
@@ -34,7 +34,7 @@ considero a he4rt developers minha **terceira casa**, porque lá vai muito além
 
 ---
 
-## **🚀 projetos em destaque**
+## **projetos em destaque**
 
 <p align="center">
   <a href="https://github.com/buzinei-bibi/esportes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projetos/taubate-dark.svg" /><img width="49%" src="assets/projetos/taubate.svg" alt="taubaté esportes: portal das modalidades de taubaté" /></picture></a>
@@ -47,7 +47,7 @@ considero a he4rt developers minha **terceira casa**, porque lá vai muito além
 
 ---
 
-## **📯 bora conversar?**
+## **bora conversar?**
 
 se eu não estiver codando, provavelmente estou buzinando por aqui:
 
@@ -57,4 +57,4 @@ se eu não estiver codando, provavelmente estou buzinando por aqui:
   <a href="https://www.instagram.com/biibii_crf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contato/instagram-dark.svg" /><img src="assets/contato/instagram.svg" alt="instagram" /></picture></a>
 </p>
 
-<p align="center"><b>obrigada pela visita! volte sempre, bi bi 📯</b></p>
+<p align="center"><b>obrigada pela visita! volte sempre, bi bi</b></p>
