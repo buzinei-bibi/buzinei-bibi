@@ -11,10 +11,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 FONTE = '-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif'
 
 PROJETOS = [
-    ('taubate', 'azul', 'taubaté esportes',
+    ('taubate', 'vermelho', 'taubaté esportes',
      'portal que dá visibilidade a modalidades de taubaté que quase não aparecem na mídia local: handebol, tênis de mesa e vôlei.',
      'react.js · javascript · tailwind css'),
-    ('he4rt-quiz', 'roxo', 'he4rt quiz',
+    ('he4rt-quiz', 'vermelho', 'he4rt quiz',
      'bot de discord que manda uma pergunta por dia sobre tecnologia para a comunidade he4rt developers.',
      'python · discord'),
     ('f1', 'vermelho', 'fórmula 1 — lights out',
@@ -27,7 +27,7 @@ PROJETOS = [
 
 TEMAS = {
     'dark': dict(bg='#09090c', borda='#1d1d23', tx='#f5f1f0', mu='#968e93', ac='#e10600'),
-    'light': dict(bg='#ffffff', borda='#e4dcff', tx='#1c0f3a', mu='#5f5380', ac='#6d28d9'),
+    'light': dict(bg='#ffffff', borda='#f5d4d2', tx='#1f1416', mu='#6b5c5f', ac='#e10600'),
 }
 
 CORES = {
