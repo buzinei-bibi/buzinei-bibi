@@ -15,11 +15,10 @@ from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 
 RAIZ = Path(__file__).resolve().parent.parent
-# zen dots nos destaques (licença ofl, github.com/googlefonts/zen-dots), no estilo da letra da fórmula 1: a oficial é exclusiva deles.
-# cal sans ui nos textos (licença ofl, github.com/calcom/sans-ui).
+# stix two text em tudo (licença ofl, github.com/stipub/stixfonts), sempre em itálico: a mesma letra do portfólio.
 # o github não deixa trocar a fonte do readme, então cada svg leva dentro dele só as letras que usa.
-RESERVA = 'system-ui,Segoe UI,Helvetica,Arial,sans-serif'
-CORTES = {'titulo': 'ZenDots-Regular', 'forte': 'CalSansTextUI-SemiBold', 'normal': 'CalSansTextUI-Medium'}
+RESERVA = 'Georgia,serif'
+CORTES = {'titulo': 'STIXTwoText-BoldItalic', 'forte': 'STIXTwoText-BoldItalic', 'normal': 'STIXTwoText-MediumItalic'}
 
 
 
@@ -35,7 +34,7 @@ def metrica(nome):
 
 
 def largura(txt, nome, tam):
-    """largura do texto em px, letra por letra (cada letra da cal sans tem a sua)."""
+    """largura do texto em px, letra por letra (cada letra tem a sua)."""
     mapa, hmtx, em = metrica(nome)
     return sum(hmtx[mapa[ord(c)]][0] for c in txt) * tam / em
 
@@ -135,13 +134,13 @@ def card(titulo, desc, stack, cor, tema, atraso=0):
     t = TEMAS[tema]
     ac = CORES[cor][tema]
     corpo = f'<text class="t" x="30" y="75">{escape(titulo)}</text>'
-    corpo += ''.join(f'<text class="d" x="30" y="{105 + 21 * i}">{escape(l)}</text>' for i, l in enumerate(quebra(desc, 'normal', 15.5, L - 60)))
+    corpo += ''.join(f'<text class="d" x="30" y="{105 + 21 * i}">{escape(l)}</text>' for i, l in enumerate(quebra(desc, 'normal', 17, L - 60)))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" {caixa(L, A)} role="img" aria-label="{escape(titulo)}: {escape(desc)}">
 <defs><radialGradient id="brilho" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(35 34) scale(260 170)">
 <stop offset="0" stop-color="{ac}" stop-opacity="{.16 if tema == "dark" else .09}"/><stop offset="1" stop-color="{ac}" stop-opacity="0"/></radialGradient></defs>
 <style>
 text{{font-family:normal,{RESERVA}}}
-.t{{font-family:titulo,{RESERVA};font-size:21px;fill:{t["tx"]}}} .d{{font-size:15.5px;fill:{t["mu"]}}} .s{{font-family:forte,{RESERVA};font-size:15px;font-weight:700;fill:{ac}}}
+.t{{font-family:titulo,{RESERVA};font-size:28px;fill:{t["tx"]}}} .d{{font-size:17px;fill:{t["mu"]}}} .s{{font-family:forte,{RESERVA};font-size:16.5px;font-weight:700;fill:{ac}}}
 .conteudo{{opacity:0;animation:sobe .7s cubic-bezier(.2,.8,.2,1) .1s forwards}}
 .ponto{{animation:pisca 2.4s ease-in-out infinite}}
 .seta{{animation:vai 2.4s ease-in-out infinite}}
@@ -232,8 +231,8 @@ def pilula(cima, baixo, marca, link, tema, atraso=0):
 <rect x=".5" y=".5" width="{LP - 1}" height="{AP - 1}" rx="{(AP - 1) / 2}" fill="{t["bg"]}" stroke="{t["borda"]}"/>
 <circle cx="42" cy="38" r="{R}" fill="{cor}"/>
 <g transform="translate({42 - R} {38 - R}) scale({2 * R / 24:.4f})">{desenho}</g>
-<text x="74" y="34" font-size="15" fill="{t["mu"]}">{escape(cima)}</text>
-<text class="v" x="74" y="54" font-size="13.2" fill="{t["tx"]}">{escape(baixo)}</text>{seta}
+<text x="74" y="33" font-size="16" fill="{t["mu"]}">{escape(cima)}</text>
+<text class="v" x="74" y="55" font-size="19" fill="{t["tx"]}">{escape(baixo)}</text>{seta}
 </svg>'''
 
 
