@@ -1,4 +1,4 @@
-"""gera tudo que é card do perfil, no tema claro e no escuro: skills, projetos e contato.
+"""gera tudo que é card do perfil, no tema claro e no escuro: títulos, sobre, skills, projetos e contato.
 
 todos os cards têm uma folga transparente à direita, então no readme eles ficam colados (sem espaço entre as tags)
 e as bordas de todas as linhas se alinham. a abertura (assets/perfil/abertura.webp) é uma gravação do portfólio: início e sobre mim.
@@ -106,8 +106,8 @@ L, A = 420, 208
 FOLGA = 10  # respiro transparente à direita do card; a esquerda fica rente, para tudo se alinhar por ela
 
 
-def caixa(l, a, folga=FOLGA):
-    return f'width="{l + folga}" height="{a}" viewBox="0 0 {l + folga} {a}"'
+def caixa(l, a):
+    return f'width="{l + FOLGA}" height="{a}" viewBox="0 0 {l + FOLGA} {a}"'
 
 
 # animação: o github mostra svg como imagem, então só roda o que é css dentro do próprio arquivo (sem js, sem hover).
@@ -180,17 +180,17 @@ def icone(nome, tema):
     return base64.b64encode(urllib.request.urlopen(req).read()).decode()
 
 
-def card_skill(titulo, icones, tema, folga=FOLGA):
+def card_skill(titulo, icones, tema):
     t = TEMAS[tema]
     lado, vao = ICONE, VAO
     x0 = 22
-    # o card tem a largura do que está dentro; no readme, a largura de cada um é (LS + folga) / 870 * 99%
+    # o card tem a largura do que está dentro; no readme, a largura de cada um é (LS + FOLGA) / 870 * 99%
     LS = 2 * x0 + len(icones) * lado + (len(icones) - 1) * vao
     imgs = ''.join(
         f'<image class="i" style="--d:{.15 + i * .12:.2f}s" x="{x0 + i * (lado + vao):.1f}" y="{(AS - lado) / 2:.0f}" '
         f'width="{lado}" height="{lado}" href="data:image/svg+xml;base64,{icone(n, tema)}"><title>{n}</title></image>'
         for i, n in enumerate(icones))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" {caixa(LS, AS, folga)} role="img" aria-label="{titulo}: {", ".join(icones)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" {caixa(LS, AS)} role="img" aria-label="{titulo}: {", ".join(icones)}">
 <style>
 {ICONES_CSS}
 </style>
@@ -236,6 +236,50 @@ def pilula(cima, baixo, marca, link, tema, atraso=0):
 </svg>'''
 
 
+# (arquivo, texto) dos títulos de cada parte do readme
+TITULOS = [('sobre', 'sobre mim'), ('stack', 'linguagens e ferramentas'), ('projetos', 'projetos em destaque'), ('contato', 'contato')]
+
+
+def titulo(txt, tema):
+    t = TEMAS[tema]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" {caixa(860, 50)} role="img" aria-label="{escape(txt)}">
+<style>text{{font-family:titulo,{RESERVA};font-size:38px;fill:{t["tx"]}}}</style>
+<text x="4" y="36">{escape(txt)}</text>
+</svg>'''
+
+
+# o texto do sobre mim, um parágrafo por item; o que está entre asteriscos fica em destaque
+SOBRE = [
+    'transformo layout em *produto de verdade*. sou *formada em front-end* e entrego *interfaces responsivas* com javascript, react e tailwind, com precisão visual, componentes reutilizáveis e animações que orientam sem atrapalhar a leitura.',
+    'em paralelo, estudo *back-end* com php, sql e mariadb para me tornar *full-stack developer*.',
+]
+
+
+def sobre(tema):
+    """o texto do sobre mim, com a barra vermelha do lado, como no portfólio."""
+    t = TEMAS[tema]
+    linhas, y = '', 24
+    for paragrafo in SOBRE:
+        aberto = False
+        # mede tudo em negrito, que é mais largo, por isso o limite passa um pouco dos 836 livres
+        for l in quebra(paragrafo, 'titulo', 20.5, 870):
+            # um destaque que passa de uma linha para a outra é fechado e reaberto
+            l = '*' * aberto + l
+            aberto = l.count('*') % 2 == 1
+            l += '*' * aberto
+            linhas += f'<text x="24" y="{y}">' + re.sub(r'\*(.+?)\*', r'<tspan class="b">\1</tspan>', escape(l)) + '</text>\n'
+            y += 29
+        y += 13
+    alt = y - 29
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" {caixa(860, alt)} role="img" aria-label="{escape(' '.join(SOBRE).replace('*', ''))}">
+<style>text{{font-family:normal,{RESERVA};font-size:20.5px;fill:{t["mu"]}}}.b{{font-family:titulo,{RESERVA};fill:{t["tx"]}}}
+.barra{{transform-box:fill-box;transform-origin:top;animation:desce .9s cubic-bezier(.2,.8,.2,1)}}
+@keyframes desce{{from{{transform:scaleY(0)}}}}
+@media (prefers-reduced-motion:reduce){{.barra{{animation:none}}}}</style>
+<rect class="barra" x="4" y="3" width="3" height="{alt - 6}" rx="1.5" fill="{t["ac"]}"/>
+{linhas}</svg>'''
+
+
 def grava(pasta, nome, desenha):
     if sys.argv[1:] and pasta not in sys.argv[1:]:
         return
@@ -248,11 +292,13 @@ def grava(pasta, nome, desenha):
 def main():
     for i, (nome, cor, tit, desc, stack) in enumerate(PROJETOS):
         grava('projetos', nome, lambda tema: card(tit, desc, stack, cor, tema, i * 1.75))
-    # a fileira é centralizada; a folga dobrada no último compensa a que os outros cards têm à direita
     for nome, tit, icones in SKILLS:
-        grava('skills', nome, lambda tema: card_skill(tit, icones, tema, FOLGA * (2 if nome == SKILLS[-1][0] else 1)))
+        grava('skills', nome, lambda tema: card_skill(tit, icones, tema))
     for i, (nome, cima, baixo, marca, link) in enumerate(CONTATOS):
         grava('contato', nome, lambda tema: pilula(cima, baixo, marca, link, tema, i * .3))
+    for nome, txt in TITULOS:
+        grava('titulos', nome, lambda tema: titulo(txt, tema))
+    grava('sobre', 'sobre', sobre)
     print('cards gerados')
 
 
